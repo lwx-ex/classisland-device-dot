@@ -3,12 +3,12 @@ setlocal
 cd /d "%~dp0"
 
 echo [check] TargetFramework ...
-findstr /C:"<TargetFramework>net10.0-windows</TargetFramework>" ClassIslandDeviceDot.csproj >nul
+findstr /C:"<TargetFramework>net8.0-windows</TargetFramework>" ClassIslandDeviceDot.csproj >nul
 if errorlevel 1 (
     echo.
-    echo ERROR: ClassIslandDeviceDot.csproj 里的 TargetFramework 不是 net10.0-windows。
-    echo        ClassIsland 2.1.2.0 预览版是 net10.0，插件必须是 net10.0-windows，
-    echo        否则加载失败。请先改回来。
+    echo ERROR: ClassIslandDeviceDot.csproj 里的 TargetFramework 不是 net8.0-windows。
+    echo        插件用 net8.0-windows 编译，靠 .NET 向前兼容同时支持 2.1.0.1 与 2.1.2.0，
+    echo        否则别人 clone 后构建路径对不上。
     echo.
     pause
     exit /b 1

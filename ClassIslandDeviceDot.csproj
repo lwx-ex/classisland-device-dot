@@ -1,10 +1,13 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFramework>net10.0-windows</TargetFramework>
+        <TargetFramework>net8.0-windows</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
         <EnableDynamicLoading>true</EnableDynamicLoading>
+        <Version>1.1.0.0</Version>
+        <AssemblyVersion>1.1.0.0</AssemblyVersion>
+        <FileVersion>1.1.0.0</FileVersion>
         <AssemblyName>ClassIslandDeviceDot</AssemblyName>
         <RootNamespace>ClassIslandDeviceDot</RootNamespace>
         <!--
@@ -18,23 +21,11 @@
           所以这里全部直接引用目标机器上 ClassIsland 自带的 dll，
           保证 AssemblyRef 与运行时完全一致。
         -->
-        <!--
-          引用目标 ClassIsland 自带的 dll（不能用 NuGet SDK 包，版本与真机脱节会加载失败）。
-          目录按优先级解析：
-            1) 命令行 -p:ClassIslandDir=... 或同名环境变量（最高）
-            2) 仓库内 ref\ClassIsland\  —— 把目标版本的 4 个 dll 拷进去
-            3) 本机开发用的 _sdkprobe 目录（别人 clone 后不存在，会自动跳过）
-        -->
-        <ClassIslandDir Condition="'$(ClassIslandDir)'=='' and Exists('$(MSBuildProjectDirectory)\ref\ClassIsland\ClassIsland.Core.dll')">$(MSBuildProjectDirectory)\ref\ClassIsland</ClassIslandDir>
-        <ClassIslandDir Condition="'$(ClassIslandDir)'=='' and Exists('$(MSBuildProjectDirectory)\..\..\_sdkprobe\ci212\extracted\app-2.1.2.0-0\ClassIsland.Core.dll')">$(MSBuildProjectDirectory)\..\..\_sdkprobe\ci212\extracted\app-2.1.2.0-0</ClassIslandDir>
-        <ClassIslandDir Condition="'$(ClassIslandDir)'=='' and Exists('$(MSBuildProjectDirectory)\..\_sdkprobe\ci212\extracted\app-2.1.2.0-0\ClassIsland.Core.dll')">$(MSBuildProjectDirectory)\..\_sdkprobe\ci212\extracted\app-2.1.2.0-0</ClassIslandDir>
-        <ClassIslandDir Condition="'$(ClassIslandDir)'==''">$(MSBuildProjectDirectory)\ref\ClassIsland</ClassIslandDir>
+        <ClassIslandDir Condition="'$(ClassIslandDir)'==''">$(MSBuildProjectDirectory)\..\_sdkprobe\ci\app-2.1.0.1-0</ClassIslandDir>
     </PropertyGroup>
 
     <ItemGroup>
-        <!-- 2.1.2.0 预览版把 Avalonia 升到了 12.1.4，与 NuGet 12.1.4 版本一致。
-             ExcludeAssets=runtime：不把 Avalonia dll 打进插件，用本体自带的。 -->
-        <PackageReference Include="Avalonia" Version="12.1.4">
+        <PackageReference Include="Avalonia" Version="11.3.17">
             <ExcludeAssets>runtime</ExcludeAssets>
         </PackageReference>
     </ItemGroup>

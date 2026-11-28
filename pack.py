@@ -5,7 +5,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-SRC = ROOT / "bin" / "Release" / "net10.0-windows"
+SRC = ROOT / "bin" / "Release" / "net8.0-windows"
 OUT_DIR = ROOT / "cipx"
 OUT = OUT_DIR / "ClassIslandDeviceDot.cipx"
 
