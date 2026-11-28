@@ -41,6 +41,12 @@ public sealed class DotSettings
     /// <summary>设备占用轮询间隔（毫秒）。</summary>
     public int PollIntervalMs { get; set; } = 650;
 
+    /// <summary>是否在设备被占用时弹出 ClassIsland 提醒。</summary>
+    public bool EnableReminder { get; set; } = true;
+
+    /// <summary>提醒显示时长（秒）。</summary>
+    public double ReminderSeconds { get; set; } = 4.0;
+
     private static DotSettings? _current;
 
     /// <summary>当前生效的设置（进程内单例，首次访问从磁盘加载）。</summary>
@@ -114,6 +120,7 @@ public sealed class DotSettings
         IdleRadius = Math.Clamp(IdleRadius, 1.5, 6);
         DotRadius = Math.Clamp(DotRadius, IdleRadius + 0.5, 12);
         PollIntervalMs = Math.Clamp(PollIntervalMs, 200, 5000);
+        ReminderSeconds = Math.Clamp(ReminderSeconds, 1, 30);
     }
 
     private static string NormalizeColor(string? value, string fallback)

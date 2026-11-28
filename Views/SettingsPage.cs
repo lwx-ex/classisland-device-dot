@@ -31,6 +31,8 @@ public sealed class SettingsPage : SettingsPageBase
     private NumericUpDown _dotRadius = null!;
     private NumericUpDown _pollInterval = null!;
     private CheckBox _showIcon = null!;
+    private CheckBox _enableReminder = null!;
+    private NumericUpDown _reminderSeconds = null!;
     private TextBlock _status = null!;
 
     public SettingsPage()
@@ -45,7 +47,9 @@ public sealed class SettingsPage : SettingsPageBase
             IdleRadius = src.IdleRadius,
             DotRadius = src.DotRadius,
             ShowIcon = src.ShowIcon,
-            PollIntervalMs = src.PollIntervalMs
+            PollIntervalMs = src.PollIntervalMs,
+            EnableReminder = src.EnableReminder,
+            ReminderSeconds = src.ReminderSeconds
         };
 
         BuildUi();
@@ -85,6 +89,22 @@ public sealed class SettingsPage : SettingsPageBase
             _draft.DotRadius, 2, 12, 0.1)));
         root.Children.Add(NumberRow("占用检测间隔（毫秒）", _pollInterval = NewNumber(
             _draft.PollIntervalMs, 200, 5000, 50)));
+
+        root.Children.Add(SectionTitle("占用提醒"));
+        root.Children.Add(CheckRow("设备占用时弹出 ClassIsland 提醒", _enableReminder = new CheckBox
+        {
+            IsChecked = _draft.EnableReminder,
+            VerticalAlignment = VerticalAlignment.Center
+        }));
+        root.Children.Add(NumberRow("提醒显示时长（秒）", _reminderSeconds = NewNumber(
+            _draft.ReminderSeconds, 1, 30, 0.5)));
+        root.Children.Add(new TextBlock
+        {
+            Text = "麦克风占用提示「麦克风正在占用」，摄像头占用提示「摄像头正在占用」；两者同时占用时合并提示「摄像头与麦克风正在占用」。",
+            TextWrapping = TextWrapping.Wrap,
+            Opacity = 0.6,
+            Margin = new Thickness(0, 2, 0, 0)
+        });
 
         var buttons = new StackPanel
         {
@@ -129,6 +149,8 @@ public sealed class SettingsPage : SettingsPageBase
             _draft.DotRadius = (double)(_dotRadius.Value ?? 6.5m);
             _draft.PollIntervalMs = (int)(_pollInterval.Value ?? 650m);
             _draft.ShowIcon = _showIcon.IsChecked == true;
+            _draft.EnableReminder = _enableReminder.IsChecked == true;
+            _draft.ReminderSeconds = (double)(_reminderSeconds.Value ?? 4.0m);
 
             _draft.Save();
             DotSettings.Reload();
@@ -154,6 +176,8 @@ public sealed class SettingsPage : SettingsPageBase
         _dotRadius.Value = (decimal)d.DotRadius;
         _pollInterval.Value = (decimal)d.PollIntervalMs;
         _showIcon.IsChecked = d.ShowIcon;
+        _enableReminder.IsChecked = d.EnableReminder;
+        _reminderSeconds.Value = (decimal)d.ReminderSeconds;
         _status.Text = "已载入默认值，点“保存”生效。";
         _status.Foreground = Brushes.Orange;
     }

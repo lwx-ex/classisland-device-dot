@@ -209,6 +209,15 @@ public sealed class DeviceDotControl : Control
                 _camPulse = 0;
             }
 
+            // 占用提醒：只在设备新变为占用的那一轮发一次，持续占用不重复。
+            // 若同一轮两个设备一起变占用，只发一条合并提醒，不连发两条。
+            // 若先后占用，第二轮会因另一个设备的边沿再发一条，反映最新组合。
+            if (micEdge || camEdge)
+            {
+                DeviceReminderProvider.Raise(micBusy, camBusy);
+                Log("提醒触发: mic=" + micBusy + " cam=" + camBusy);
+            }
+
             if (micEdge || camEdge || _micGlow > 0.01 || _camGlow > 0.01)
             {
                 StartAnim();

@@ -36,6 +36,11 @@
             <HintPath>$(ClassIslandDir)\ClassIsland.Core.dll</HintPath>
             <Private>false</Private>
         </Reference>
+        <!-- 提醒设置类型 NotificationSettings 定义在这里 -->
+        <Reference Include="ClassIsland.Shared">
+            <HintPath>$(ClassIslandDir)\ClassIsland.Shared.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
         <Reference Include="Microsoft.Extensions.Hosting.Abstractions">
             <HintPath>$(ClassIslandDir)\Microsoft.Extensions.Hosting.Abstractions.dll</HintPath>
             <Private>false</Private>
